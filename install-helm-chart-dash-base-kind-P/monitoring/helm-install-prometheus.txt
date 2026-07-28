@@ -1,0 +1,75 @@
+Helm must be installed to use the charts. Please refer to Helm's documentation to get started.
+
+Once Helm is set up properly, add the repository as follows:
+
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+
+run this command for verify repo has downloaded..   
+"  helm repo list  "
+
+ex...
+
+helm repo list
+NAME                    URL
+prometheus-community    https://prometheus-community.github.io/helm-charts
+
+create an namespace for specific group with run, helm chart..
+
+command...
+
+kubectl create ns namespace_name
+
+. verify namespace was created.. with kubectl get ns
+
+. update helm repo....
+command... is helm update repo 
+
+. sure that helm repo was successfully added 
+command
+helm repo list 
+
+. install helm release from helm chart..
+command
+helm install prometheus-stack prometheus-community/kube-prometheus-stack  --namespace prometheus --set prometheus.service.nodeport=30000 --set grafna.service.nodeport=31000 --set grafna.service.type=NodePort --set prometheus.service.type=NodePort 
+
+Note:- this an command create specific related pods's for each nodes with bind 
+
+afet those all command run this one for check pods are currently started to create and pull image from helm registy
+
+command..
+
+kubectl get pods -n prometheus 
+
+pods create after just expose service for locally access..
+
+kubectl get svc -n prometheus 
+
+then each service manually expose like this format 
+
+kubectl port-forward -n prometheus svc/service-name  3000:3000 --address=0.0.0.0 & 
+
+Note: - & this one are help for run service on backgroud inside 
+
+same way only two service expose 
+
+point:-  name :- 
+
+kubectl port-forward svc/prometheus-stack-kube-prom-prometheus  9090:9090 -n prometheus --address=0.0.0.0 &
+
+kubectl port-forward -n prometheus svc/prometheus-stack-grafana  3000:80 --address=0.0.0.0 &
+
+
+
+after this login grafana  and prometheus on locally ...
+
+for grafna dashboade login...
+for login name and password just do this tow things..
+
+add on username inside enter name admin
+and password for run this commabd onto terminal 
+
+kubecctl get secret/prometheus-stack-grafana -n prometheus -o wide jsonpath="{.data.admin.password}" | base64 --encoded
+
+ex password... " are mix of charecter's = ggdfuwhijoewury " just copy that and then past to password side on grfana dashboarde 
+
+

@@ -1,0 +1,18 @@
+first install helm on official site 
+
+curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-4
+chmod 700 get_helm.sh
+
+
+when you run this command you can see this kind of file 
+" get_helm.sh "
+
+just give it execut permission with this one command inside terminal 
+
+chmod 700 get_helm.sh
+
+after then run this file similar this format with 
+
+./get_helm.sh
+
+

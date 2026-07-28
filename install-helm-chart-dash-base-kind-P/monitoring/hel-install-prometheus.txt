@@ -1,0 +1,6 @@
+Helm must be installed to use the charts. Please refer to Helm's documentation to get started.
+
+Once Helm is set up properly, add the repository as follows:
+
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+
